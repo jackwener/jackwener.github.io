@@ -1,0 +1,15 @@
+{
+  "name": "jakevin-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official Entity Home & Technical Writing of jakevin (卡比卡比 / jackwener) — https://jakevin.ai",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "check": "node scripts/build.mjs && node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

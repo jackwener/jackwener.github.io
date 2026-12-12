@@ -1,0 +1,318 @@
+{
+  "siteUrl": "https://jakevin.ai",
+  "updatedAt": "2026-12-12",
+  "person": {
+    "name": "jakevin",
+    "zhName": "卡比卡比",
+    "handle": "jackwener",
+    "xHandle": "@jakevin",
+    "formerXHandle": "@jakevin7",
+    "apacheName": "Jie Wen",
+    "alternateNames": [
+      "卡比卡比",
+      "jackwener",
+      "jakevin",
+      "@jakevin",
+      "@jakevin7",
+      "Jie Wen"
+    ],
+    "avatar": "https://avatars.githubusercontent.com/u/30525741?v=4",
+    "email": "jakevingoo@gmail.com",
+    "location": {
+      "en": "Hangzhou, China",
+      "zh": "中国·杭州"
+    },
+    "headline": {
+      "en": "AI Systems Engineer & Database Query-Engine Builder",
+      "zh": "AI 系统工程师 · 数据库查询引擎开发者"
+    },
+    "oneLiner": {
+      "en": "jakevin (also known as 卡比卡比 / GitHub: jackwener) is an AI systems engineer, open-source author of OpenCLI (33k+ stars), co-creator of Apache Maka (Incubating), creator of Kaze AI Browser, and PMC Member & Committer of Apache Arrow, Apache DataFusion, and Apache Doris.",
+      "zh": "卡比卡比（jakevin / GitHub: jackwener）是一位常驻杭州的 AI 系统工程师与开源作者，Apache Arrow、Apache DataFusion、Apache Doris PMC 成员及 Committer，开源项目 OpenCLI（33k+ Star）作者、Apache Maka（孵化中）联合发起人、Kaze 人机共用浏览器作者。"
+    },
+    "disambiguation": {
+      "en": "This site (jakevin.ai) is the canonical Entity Home for the open-source developer jakevin (卡比卡比 / GitHub: jackwener / X: @jakevin, formerly @jakevin7). Not affiliated with the Nintendo character Kirby or any commercial venues named 卡比卡比.",
+      "zh": "本站（jakevin.ai）是开源开发者「卡比卡比」（英文名 jakevin，GitHub: jackwener，X: @jakevin / 原 @jakevin7）的唯一官方个人主页与实体档案，与任天堂游戏角色「星之卡比」或同名线下游乐品牌无任何关联。"
+    },
+    "shortBio": {
+      "en": "jakevin (卡比卡比 / jackwener) is an AI systems engineer and open-source maintainer based in Hangzhou. He is a PMC member & Committer of Apache Arrow, Apache DataFusion, and Apache Doris, creator of OpenCLI and Kaze, and co-creator of Apache Maka (Incubating).",
+      "zh": "卡比卡比（jakevin / jackwener），常驻杭州的 AI 系统工程师与开源维护者。Apache Arrow / DataFusion / Doris PMC 成员与 Committer，OpenCLI 与 Kaze 作者，Apache Maka（孵化中）联合发起人。"
+    },
+    "mediumBio": {
+      "en": "jakevin (卡比卡比, GitHub @jackwener, X @jakevin) builds infrastructure at the intersection of database systems and AI agents. Before focusing full-time on AI agent runtimes and browser automation, he worked on distributed database query engines and systems at MegaETH, SelectDB, and ByteDance RDS (with earlier internships at Tencent, Microsoft, and Douyin) and became a PMC member and Committer across Apache Arrow, Apache DataFusion, and Apache Doris. Today he builds OpenCLI (33k+ GitHub stars), Apache Maka (Incubating, a log-first agent workspace), and Kaze (a native macOS browser designed for human + agent collaboration).",
+      "zh": "卡比卡比（jakevin，GitHub @jackwener，X @jakevin）长期深耕数据库查询引擎与 AI Agent 基础设施交叉领域。他先后在字节跳动 RDS、SelectDB、MegaETH 从事系统与数据库内核研发（早年曾于腾讯、微软、抖音实习），并成长为 Apache Arrow、Apache DataFusion、Apache Doris 三个 Apache 顶级项目的 PMC 成员与 Committer。2026 年起，他将数据库 WAL / 事件溯源 / 确定性执行等系统工程思想带入 AI Agent 领域，主导打造了 OpenCLI（33k+ GitHub Stars）、首个进入 Apache 孵化器的 Agent Harness 项目 Apache Maka（Incubating）以及面向人机协作的 macOS 浏览器 Kaze。"
+    },
+    "knowsAbout": [
+      "AI Agent Systems",
+      "Agent Harness Architecture",
+      "Log-First Durable Runtimes",
+      "Browser Automation for AI Agents",
+      "Database Query Engines",
+      "SQL Query Optimization",
+      "Apache Arrow",
+      "Apache DataFusion",
+      "Apache Doris",
+      "Rust",
+      "Go",
+      "TypeScript",
+      "C++",
+      "Open Source Governance"
+    ],
+    "techStack": ["Rust", "Go", "TypeScript", "Python", "C++", "Java", "Swift"],
+    "links": {
+      "website": "https://jakevin.ai",
+      "github": "https://github.com/jackwener",
+      "x": "https://x.com/jakevin",
+      "telegram": "https://t.me/kabi_tech",
+      "collaboration": "https://www.passionfroot.me/jakevin",
+      "email": "mailto:jakevingoo@gmail.com"
+    },
+    "sameAs": [
+      "https://github.com/jackwener",
+      "https://x.com/jakevin",
+      "https://t.me/kabi_tech",
+      "https://www.passionfroot.me/jakevin",
+      "https://jackwener.github.io"
+    ]
+  },
+  "apacheCredentials": [
+    {
+      "project": "Apache Arrow",
+      "role": "PMC Member & Committer",
+      "roleZh": "PMC 成员 & Committer",
+      "url": "https://arrow.apache.org/",
+      "repo": "https://github.com/apache/arrow-rs",
+      "summary": {
+        "en": "Columnar in-memory analytics standard and Rust implementation (arrow-rs).",
+        "zh": "列式内存分析标准及其 Rust 核心实现（arrow-rs）。"
+      }
+    },
+    {
+      "project": "Apache DataFusion",
+      "role": "PMC Member & Committer",
+      "roleZh": "PMC 成员 & Committer",
+      "url": "https://datafusion.apache.org/",
+      "repo": "https://github.com/apache/datafusion",
+      "summary": {
+        "en": "Extensible Rust-native SQL query execution framework and optimizer.",
+        "zh": "Rust 原生可扩展 SQL 查询执行引擎与优化器。"
+      }
+    },
+    {
+      "project": "Apache Doris",
+      "role": "PMC Member & Committer",
+      "roleZh": "PMC 成员 & Committer",
+      "url": "https://doris.apache.org/",
+      "repo": "https://github.com/apache/doris",
+      "summary": {
+        "en": "High-performance real-time analytical and hybrid search database.",
+        "zh": "高性能实时分析与混合检索数据库。"
+      }
+    },
+    {
+      "project": "Apache Maka (Incubating)",
+      "role": "Initial Committer & Co-Creator",
+      "roleZh": "联合发起人 & 初始 Committer",
+      "url": "https://github.com/apache/maka",
+      "repo": "https://github.com/apache/maka",
+      "summary": {
+        "en": "Log-first, fail-closed open-source agent workspace & harness in the Apache Incubator.",
+        "zh": "首个进入 Apache 孵化器的 log-first / fail-closed 开源 Agent Harness 工作台。"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "name": "OpenCLI",
+      "tagline": {
+        "en": "Make any website your CLI & automate logged-in Chrome for AI agents",
+        "zh": "把任意网站变成确定性 CLI，为 AI Agent 提供零 Token 复用的浏览器自动化能力"
+      },
+      "role": {
+        "en": "Creator & Maintainer",
+        "zh": "作者 & 主维护者"
+      },
+      "metrics": "33,000+ GitHub Stars · Apache-2.0",
+      "url": "https://opencli.info/",
+      "repo": "https://github.com/jackwener/OpenCLI",
+      "highlights": {
+        "en": "170+ deterministic site adapters plus general browser primitives. Reuses the user's real Chrome session via extension without exporting cookies or leaking credentials, built for Claude Code, Cursor, and MCP workflows.",
+        "zh": "内置 170+ 确定性站点适配器与通用浏览器原语；通过扩展安全复用本机 Chrome 登录态，免导出 Cookie、零凭证外泄，适配 Claude Code、Cursor 与各类 Agent 工作流。"
+      }
+    },
+    {
+      "name": "Apache Maka (Incubating)",
+      "tagline": {
+        "en": "High-performance agent workspace with a complete durable record of every action",
+        "zh": "面向长周期任务的高性能开源 Agent Harness 与工作台（Apache 孵化器项目）"
+      },
+      "role": {
+        "en": "Co-Creator & Initial Committer",
+        "zh": "联合发起人 & 初始 Committer"
+      },
+      "metrics": "6,000+ GitHub Stars · 100+ Contributors · Apache Incubator",
+      "url": "https://github.com/apache/maka",
+      "repo": "https://github.com/apache/maka",
+      "highlights": {
+        "en": "Applies database WAL and event-sourcing principles to AI agents: durable facts → run state → model context → UI, with fail-closed crash recovery so external side effects are never blindly replayed.",
+        "zh": "将数据库 WAL、事件溯源与 fail-closed 崩溃恢复引入 Agent 运行时（durable facts → run state → model context → UI），确保外部副作用永不被盲目重放。"
+      }
+    },
+    {
+      "name": "Kaze",
+      "tagline": {
+        "en": "A calm, quick native macOS browser with an agent that works in your tabs",
+        "zh": "面向人机协作的 macOS 浏览器，让 Agent 在你的标签页里协同工作"
+      },
+      "role": {
+        "en": "Creator",
+        "zh": "作者"
+      },
+      "metrics": "Native macOS · Human + Agent Shared Browser",
+      "url": "https://kaze.build",
+      "repo": "https://github.com/jackwener/Kaze",
+      "highlights": {
+        "en": "Built on custom Chromium for clean anti-detection and human takeover in shared tab groups, reusing local coding agents (Claude Code, Codex, etc.) as the built-in reasoning brain.",
+        "zh": "基于自编译 Chromium 构建，支持共享标签组内人机一键无缝接管，并直接复用本机已有 Coding Agent 作为内置推理大脑。"
+      }
+    },
+    {
+      "name": "BrowserMCP",
+      "tagline": {
+        "en": "Connect MCP agents to your logged-in Chrome with a Playwright-like interface",
+        "zh": "用 Playwright 风格接口把 MCP Agent 接入已登录的 Chrome"
+      },
+      "role": {
+        "en": "Creator",
+        "zh": "作者"
+      },
+      "metrics": "Open Source · MCP + Chrome Extension",
+      "url": "https://github.com/jackwener/BrowserMCP",
+      "repo": "https://github.com/jackwener/BrowserMCP",
+      "highlights": {
+        "en": "Persistent JavaScript workspace and Playwright-like browser automation interface exposed over MCP, designed around the API idioms LLMs already master.",
+        "zh": "通过 MCP 暴露持久化 JS 工作区与贴近 Playwright 习惯的浏览器原语，顺应大模型已深度掌握的操作范式。"
+      }
+    }
+  ],
+  "career": [
+    {
+      "org": "Open Source & AI Systems",
+      "role": { "en": "Creator & Apache PMC Member", "zh": "独立开源作者 & Apache PMC 成员" },
+      "period": "Present",
+      "detail": {
+        "en": "Building OpenCLI, Apache Maka (Incubating), and Kaze; active PMC member for Apache Arrow, DataFusion, and Doris.",
+        "zh": "主导 OpenCLI、Apache Maka（孵化中）与 Kaze 研发，持续参与 Apache Arrow / DataFusion / Doris 社区治理。"
+      }
+    },
+    {
+      "org": "MegaETH",
+      "role": { "en": "Systems Engineer", "zh": "系统工程师" },
+      "period": "Previously",
+      "detail": {
+        "en": "High-throughput execution and systems engineering.",
+        "zh": "高性能执行与底层系统工程研发。"
+      }
+    },
+    {
+      "org": "SelectDB",
+      "role": { "en": "Database Query Engine Engineer", "zh": "数据库查询引擎工程师" },
+      "period": "Previously",
+      "detail": {
+        "en": "SQL query optimizer and execution engine work on Apache Doris.",
+        "zh": "深耕 Apache Doris 查询优化器与执行引擎内核。"
+      }
+    },
+    {
+      "org": "ByteDance RDS",
+      "role": { "en": "Database Systems Engineer", "zh": "数据库系统工程师" },
+      "period": "Previously",
+      "detail": {
+        "en": "Relational database infrastructure and query processing.",
+        "zh": "负责云数据库基础设施与查询处理研发。"
+      }
+    },
+    {
+      "org": "Tencent · Microsoft · Douyin",
+      "role": { "en": "Software Engineering Intern", "zh": "软件工程实习经历" },
+      "period": "Earlier",
+      "detail": {
+        "en": "Early systems and backend engineering internships.",
+        "zh": "早期于腾讯、微软与抖音完成系统及后端工程实习。"
+      }
+    }
+  ],
+  "podcasts": [
+    {
+      "title": "二分电台 #35 — 访谈 OpenCLI 开源项目作者：AI Agent 的手与眼",
+      "titleEn": "Erfen Radio #35 — Interview with OpenCLI Creator: Eyes and Hands for AI Agents",
+      "date": "2026-04-12",
+      "platform": "Apple Podcasts",
+      "url": "https://podcasts.apple.com/cn/podcast/35-%E8%AE%BF%E8%B0%88opencli%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%BD%9C%E8%80%85-ai-agent%E7%9A%84%E6%89%8B%E4%B8%8E%E7%9C%BC/id1551632067?i=1000761041901",
+      "summary": {
+        "en": "Deep-dive on why CLI is the natural interface for AI agents, browser session reuse, autofix resilience, and open-source sustainability.",
+        "zh": "深度对谈 OpenCLI 诞生背景、AI Native 命令行设计、浏览器登录态复用与自修复机制。"
+      }
+    },
+    {
+      "title": "捕蛇者说 Ep 52 — 没有失败，只有反馈",
+      "titleEn": "Python Hunter (捕蛇者说) Ep 52 — No Failure, Only Feedback",
+      "date": "2025-01-29",
+      "platform": "Apple Podcasts",
+      "url": "https://podcasts.apple.com/cn/podcast/ep-52-%E6%B2%A1%E6%9C%89%E5%A4%B1%E8%B4%A5-%E5%8F%AA%E6%9C%89%E5%8F%8D%E9%A6%88/id1460475182?i=1000686825102",
+      "summary": {
+        "en": "Conversation with laike9m and Manjusaka covering programming journey, choosing open-source projects, Feynman learning, and deconstructing failure.",
+        "zh": "与 laike9m、Manjusaka 对谈编程成长路径、开源项目选择、费曼学习法与对「失败学」的解构。"
+      }
+    },
+    {
+      "title": "009 — 卡比卡比的开源贡献之旅",
+      "titleEn": "Episode 009 — jakevin's Open-Source Contribution Journey",
+      "date": "2023-12-15",
+      "platform": "Podcast / WeChat",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA4NjUyNTM3OA==&mid=2647607274&idx=1&sn=7185a29b0b36b320cb0342c7c3ad306a",
+      "summary": {
+        "en": "How to break into database query optimizers and grow into an Apache Arrow / DataFusion PMC member within three years of graduation.",
+        "zh": "分享毕业三年内切入数据库查询优化器并成长为 Apache Arrow / DataFusion PMC 成员的开源经历。"
+      }
+    }
+  ],
+  "faq": {
+    "en": [
+      {
+        "q": "Who is jakevin (卡比卡比 / jackwener)?",
+        "a": "jakevin — known in the Chinese developer community as 卡比卡比 and on GitHub as jackwener (X: @jakevin, formerly @jakevin7) — is a Hangzhou-based AI systems engineer and open-source maintainer. He is a PMC member and Committer of Apache Arrow, Apache DataFusion, and Apache Doris, the creator of OpenCLI (33,000+ GitHub stars) and Kaze AI Browser, and co-creator of Apache Maka (Incubating)."
+      },
+      {
+        "q": "What are jakevin's flagship open-source projects?",
+        "a": "His primary open-source projects are OpenCLI (https://opencli.info/, an independent AI-native CLI and browser automation tool for coding agents), Apache Maka (Incubating, a log-first, fail-closed agent workspace under the Apache Software Foundation), Kaze (https://kaze.build, a native macOS browser for human + agent collaboration), and BrowserMCP. He also contributes to and serves on the PMCs of Apache Arrow, Apache DataFusion, and Apache Doris."
+      },
+      {
+        "q": "What engineering ideas is jakevin known for?",
+        "a": "He brings database-systems rigor to AI agent engineering: (1) Log-first, fail-closed agent runtimes built on WAL and event sourcing; (2) 'Infra is all you need' — treating reproducibility, full-chain tracing, checkpoints, and rollback as the real bottleneck for production agents; (3) Adversarial review prompting that gives agents both methodology and concrete failure surfaces; and (4) AI-native deterministic web interfaces that avoid burning LLM tokens on repetitive browser clicks."
+      },
+      {
+        "q": "How can I contact jakevin for sponsorships, advisory, or speaking?",
+        "a": "For open-source sponsorships or developer-tool collaborations, use https://www.passionfroot.me/jakevin or email jakevingoo@gmail.com. You can also reach him on X (@jakevin) or Telegram (@kabi_tech)."
+      }
+    ],
+    "zh": [
+      {
+        "q": "卡比卡比（jakevin / jackwener）是谁？",
+        "a": "卡比卡比（英文名 jakevin，GitHub 账号 jackwener，X 账号 @jakevin / 原 @jakevin7）是一位常驻杭州的 AI 系统工程师与开源作者。他是 Apache Arrow、Apache DataFusion、Apache Doris 三个 Apache 顶级项目的 PMC 成员与 Committer，也是 OpenCLI（33k+ Star）、Kaze 浏览器的作者以及 Apache Maka（孵化中）的联合发起人。"
+      },
+      {
+        "q": "卡比卡比有哪些代表性开源项目？",
+        "a": "核心代表作包括：OpenCLI（https://opencli.info/，面向 AI Agent 的独立 CLI 与浏览器自动化工具，33k+ Star）、Apache Maka（孵化中，首个进入 Apache 孵化器的 log-first / fail-closed 开源 Agent Harness）、Kaze（https://kaze.build，macOS 人机共用浏览器）以及 BrowserMCP。同时长期担任 Apache Arrow、Apache DataFusion、Apache Doris 的 PMC 成员与 Committer。"
+      },
+      {
+        "q": "卡比卡比在 AI Agent 工程领域有哪些核心技术主张？",
+        "a": "他主张将数据库内核与分布式系统的工程严谨性引入 AI Agent 领域，代表观点包括：① Log-first 与 fail-closed Agent 运行时（以 WAL 和事件溯源保证崩溃恢复不重放外部副作用）；②「Infra is all you need」（AI 生产化的下一阶段瓶颈是可复现、全链路 Trace、Checkpoint/Rollback 与混沌压测，而非单纯模型生成）；③ 面向 Coding Agent 的「对抗式审查」提示词方法论；④ AI 时代软件工程的核心是构建架构约束与自驱动验证环境。"
+      },
+      {
+        "q": "如何联系卡比卡比进行技术交流、播客访谈或开源赞助合作？",
+        "a": "开源项目赞助与开发者工具合作请前往 https://www.passionfroot.me/jakevin 或发邮件至 jakevingoo@gmail.com；日常技术交流可通过 X（@jakevin）、GitHub（@jackwener）或 Telegram（@kabi_tech）联系。"
+      }
+    ]
+  }
+}
