@@ -181,7 +181,8 @@ function personNode(lang = "en") {
   return {
     "@type": "Person",
     "@id": `${SITE}/#person`,
-    name: lang === "zh" ? `${P.zhName} (${P.name})` : P.name,
+    name: P.name,
+    identifier: P.handle,
     alternateName: P.alternateNames,
     url: SITE,
     image: P.avatar,
@@ -214,11 +215,29 @@ function websiteNode() {
   };
 }
 
+function questions(lang) {
+  const zh = lang === "zh";
+  const home = zh ? `${SITE}/zh/` : `${SITE}/`;
+  const opencli = profile.projects.find(p => p.name === "OpenCLI");
+  const sources = {
+    identity: [["GitHub @jackwener", P.links.github], [zh ? "个人简介" : "Biography", `${SITE}/about/`]],
+    opencli: [["OpenCLI", opencli.url], ["GitHub", opencli.repo]],
+    "apache-roles": [[zh ? "Apache Maka 孵化提案" : "Apache Maka proposal", profile.sources.apache]],
+    "log-recovery": [[zh ? "阅读原文" : "Read the essay", `${SITE}/writing/log-first-agent-runtime/`]],
+    contact: [["Passionfroot", P.links.collaboration], [P.email, P.links.email]],
+  };
+  return profile.faq.map(({ id, q, a }) => ({
+    id, q: q[lang], a: (a ?? P.oneLiner)[lang], url: `${home}#${id}`, links: sources[id],
+  }));
+}
+
 function faqNode(items) {
   return {
     "@type": "FAQPage",
     mainEntity: items.map((item) => ({
       "@type": "Question",
+      "@id": item.url,
+      url: item.url,
       name: item.q,
       acceptedAnswer: {
         "@type": "Answer",
@@ -498,6 +517,8 @@ section h2 {
 .list-row-summary { margin: 6px 0 0; font-size: 14.5px; color: var(--text-muted); }
 .list-row-foot { margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-faint); }
 .faq-item {
+  scroll-margin-top: 5rem;
+  overflow-wrap: anywhere;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
@@ -586,14 +607,14 @@ function layout({
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="jakevin (卡比卡比 / jackwener)">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="robots" content="${jsonLd.length ? "index, follow, max-snippet:-1, max-image-preview:large" : "noindex, follow"}">
   <link rel="canonical" href="${esc(canonical)}">
   ${altEn ? `<link rel="alternate" hreflang="en" href="${esc(altEn)}">` : ""}
   ${altZh ? `<link rel="alternate" hreflang="zh-Hans" href="${esc(altZh)}">` : ""}
   ${altEn ? `<link rel="alternate" hreflang="x-default" href="${esc(altEn)}">` : ""}
   <link rel="alternate" type="application/atom+xml" title="jakevin Writing" href="${SITE}/feed.xml">
   ${mdAlternate ? `<link rel="alternate" type="text/markdown" href="${esc(mdAlternate)}">` : ""}
-  <meta property="og:type" content="${activeNav === "article" ? "article" : "profile"}">
+  <meta property="og:type" content="${activeNav === "article" ? "article" : activeNav === "writing" ? "website" : "profile"}">
   <meta property="og:site_name" content="jakevin (卡比卡比 / jackwener)">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
@@ -637,7 +658,7 @@ function layout({
         <a href="/bio.md">bio.md</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/llms-full.txt">llms-full.txt</a>
-        <a href="/feed.xml">RSS</a>
+        <a href="/feed.xml">Atom</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
       <p style="margin:0 0 6px;">${esc(isZh ? P.disambiguation.zh : P.disambiguation.en)}</p>
@@ -727,13 +748,16 @@ function renderHome(lang, essays) {
     )
     .join("\n");
 
-  const faqItems = isZh ? profile.faq.zh : profile.faq.en;
+  const faqItems = questions(lang);
   const faqHtml = faqItems
     .map(
       (f) => `
-      <div class="faq-item">
-        <h3>${esc(f.q)}</h3>
+      <div class="faq-item" id="${esc(f.id)}">
+        <h3><a href="#${esc(f.id)}">${esc(f.q)}</a></h3>
         <p>${esc(f.a)}</p>
+        <div class="list-row-foot">
+          ${f.links.map(([label, href]) => `<a href="${esc(href)}">${esc(label)}</a>`).join(" ")}
+        </div>
       </div>`,
     )
     .join("\n");
@@ -747,7 +771,7 @@ function renderHome(lang, essays) {
         <p class="hero-def">${esc(isZh ? P.oneLiner.zh : P.oneLiner.en)}</p>
         <div class="pills">
           <span class="pill">Apache Arrow / DataFusion / Doris PMC</span>
-          <span class="pill">OpenCLI · 33k+ ★</span>
+          <span class="pill">OpenCLI</span>
           <span class="pill">Apache Maka (Incubating)</span>
           <span class="pill">Kaze AI Browser</span>
         </div>
@@ -756,13 +780,14 @@ function renderHome(lang, essays) {
           <a href="${P.links.x}" target="_blank" rel="noopener noreferrer">X (@jakevin) ↗</a>
           <a href="${P.links.collaboration}" target="_blank" rel="noopener noreferrer">${isZh ? "赞助与合作" : "Collaborate"} ↗</a>
           <a href="${P.links.email}">${esc(P.email)}</a>
-          <a href="/bio.md">${isZh ? "标准档案 (bio.md)" : "Agent Bio (bio.md)"}</a>
+          <a href="#faq">${isZh ? "常见问题" : "FAQ"}</a>
+          <a href="/bio.md">${isZh ? "个人简介 (bio.md)" : "Bio (Markdown)"}</a>
         </div>
       </div>
     </section>
 
     <section id="projects">
-      <h2>${isZh ? "代表开源项目" : "Selected Open-Source Work"}</h2>
+      <h2>${isZh ? "代表项目" : "Selected Projects"}</h2>
       <div class="grid-2">${projectsHtml}</div>
     </section>
 
@@ -793,7 +818,7 @@ function renderHome(lang, essays) {
     </section>
 
     <section id="faq">
-      <h2>${isZh ? "常见问题（实体与合作说明）" : "FAQ"}</h2>
+      <h2>${isZh ? "常见问题" : "FAQ"}</h2>
       <div class="list">${faqHtml}</div>
     </section>
   `;
@@ -809,7 +834,7 @@ function renderHome(lang, essays) {
     altEn: `${SITE}/`,
     altZh: `${SITE}/zh/`,
     activeNav: "home",
-    mdAlternate: `${SITE}/bio.md`,
+    mdAlternate: `${canonical}index.md`,
     jsonLd: [
       websiteNode(),
       personNode(lang),
@@ -863,7 +888,7 @@ function renderAbout() {
             <tr><th>Chinese Community Name</th><td>卡比卡比</td></tr>
             <tr><th>GitHub Handle</th><td><a href="${P.links.github}" target="_blank" rel="noopener noreferrer">@jackwener</a></td></tr>
             <tr><th>X (Twitter)</th><td><a href="${P.links.x}" target="_blank" rel="noopener noreferrer">@jakevin</a> (formerly @jakevin7)</td></tr>
-            <tr><th>Apache Identity</th><td>Jie Wen (<code>jackwener</code>) — PMC Member & Committer of Apache Arrow, DataFusion, Doris; Initial Committer of Apache Maka (Incubating)</td></tr>
+            <tr><th>Apache Identity</th><td><a href="${esc(profile.sources.apache)}">Jie Wen (<code>jackwener</code>)</a> — PMC member and committer for Apache Arrow, DataFusion and Doris. Initial committer for Apache Maka (Incubating).</td></tr>
             <tr><th>Location</th><td>Hangzhou, China (中国·杭州)</td></tr>
             <tr><th>Sponsorships & Collaboration</th><td><a href="${P.links.collaboration}" target="_blank" rel="noopener noreferrer">passionfroot.me/jakevin</a> · <a href="${P.links.email}">${esc(P.email)}</a> · Telegram <a href="${P.links.telegram}" target="_blank" rel="noopener noreferrer">@kabi_tech</a></td></tr>
             <tr><th>Tech Stack</th><td>${P.techStack.map((t) => `<code>${esc(t)}</code>`).join(" ")}</td></tr>
@@ -898,8 +923,6 @@ ${esc(P.shortBio.zh)}</code></pre>
     title: "About jakevin (卡比卡比 / jackwener) — Bio, Apache PMC & Career",
     description: P.shortBio.en,
     canonical: `${SITE}/about/`,
-    altEn: `${SITE}/about/`,
-    altZh: `${SITE}/zh/`,
     activeNav: "about",
     mdAlternate: `${SITE}/bio.md`,
     jsonLd: [
@@ -955,7 +978,7 @@ function renderWritingIndex(essays) {
     description: "Technical essays on log-first agent runtimes, AI infra, adversarial review for coding agents, and AI-native browser automation by jakevin.",
     canonical: `${SITE}/writing/`,
     activeNav: "writing",
-    mdAlternate: `${SITE}/llms-full.txt`,
+    mdAlternate: `${SITE}/writing/index.md`,
     jsonLd: [
       websiteNode(),
       personNode("en"),
@@ -1010,7 +1033,6 @@ function renderEssay(e) {
         alternativeHeadline: e.titleZh,
         description: e.summary,
         datePublished: e.date,
-        dateModified: profile.updatedAt,
         url: e.url,
         inLanguage: ["en", "zh-Hans"],
         keywords: e.tags,
@@ -1041,7 +1063,9 @@ function buildBioMd() {
     .map((p) => `- **${p.title}** (${p.date}, ${p.platform}): ${p.summary.en} — ${p.url}`)
     .join("\n");
 
-  return `# jakevin (卡比卡比 / jackwener) — Canonical Entity Bio
+  return `# jakevin (卡比卡比 / jackwener)
+
+[Biography](${SITE}/about/) · ${profile.updatedAt}
 
 > ${P.oneLiner.en}
 >
@@ -1056,7 +1080,7 @@ function buildBioMd() {
 - **Chinese Name**: 卡比卡比
 - **GitHub**: https://github.com/jackwener (\`@jackwener\`)
 - **X (Twitter)**: https://x.com/jakevin (\`@jakevin\`, formerly \`@jakevin7\`)
-- **Apache Identity**: Jie Wen (\`jackwener\`)
+- **Apache Identity**: [Jie Wen (jackwener)](${profile.sources.apache})
 - **Entity Home**: https://jakevin.ai
 - **Location**: Hangzhou, China (中国·杭州)
 - **Email**: jakevingoo@gmail.com
@@ -1066,7 +1090,7 @@ function buildBioMd() {
 ## Apache Software Foundation Credentials
 ${apacheLines}
 
-## Selected Open-Source Projects
+## Selected Projects
 ${projLines}
 
 ## Career Background
@@ -1090,49 +1114,90 @@ ${P.mediumBio.zh}
 `;
 }
 
-function buildLlmsTxt(essays) {
-  const writingLines = essays
-    .map((e) => `- [${e.title}](${e.mdUrl}): ${e.summary}`)
-    .join("\n");
-  const projLines = profile.projects
-    .map((p) => `- [${p.name}](${p.url}): ${p.tagline.en} (${p.metrics})`)
-    .join("\n");
+function faqMarkdown(lang) {
+  return questions(lang).map(({ q, a, url, links }) => {
+    const refs = links.map(([label, href]) => `[${label}](${href})`).join(" · ");
+    return `### [${q}](${url})\n\n${a}\n\n${refs}`;
+  }).join("\n\n");
+}
 
+function writingList(essays, lang = "en") {
+  return essays.map(e => {
+    const zh = lang === "zh";
+    return `- [${zh ? e.titleZh : e.title}](${e.url}) · [Markdown](${e.mdUrl}) — ${zh ? e.summaryZh : e.summary}`;
+  }).join("\n");
+}
+
+function homeMarkdown(lang, essays) {
+  const zh = lang === "zh";
+  const home = zh ? `${SITE}/zh/` : `${SITE}/`;
+  const projects = profile.projects.map(p =>
+    `- [${p.name}](${p.url}) · ${p.role[lang]} — ${p.highlights[lang]}${p.repo !== p.url ? ` [GitHub](${p.repo})` : ""}`
+  ).join("\n");
+  const podcasts = profile.podcasts.map(p =>
+    `- [${zh ? p.title : p.titleEn}](${p.url}) · ${p.date} — ${p.summary[lang]}`
+  ).join("\n");
+  return `# ${zh ? P.zhName : P.name} · [@${P.handle}](${P.links.github})
+
+> ${P.oneLiner[lang]}
+
+[${zh ? "个人主页" : "Homepage"}](${home}) · ${profile.updatedAt} · [X](${P.links.x}) · [Bio](${SITE}/bio.md)
+
+${P.disambiguation[lang]}
+
+## ${zh ? "常见问题" : "FAQ"}
+
+${faqMarkdown(lang)}
+
+## ${zh ? "代表项目" : "Selected projects"}
+
+${projects}
+
+## ${zh ? "技术文章" : "Writing"}
+
+${writingList(essays, lang)}
+
+## ${zh ? "播客与访谈" : "Podcasts and interviews"}
+
+${podcasts}
+`;
+}
+
+function buildLlmsTxt(essays) {
   return `# jakevin (卡比卡比 / jackwener)
 
 > ${P.oneLiner.en}
 
-Entity Home: ${SITE}
-Chinese Entity Home: ${SITE}/zh/
-Full Markdown Pack: ${SITE}/llms-full.txt
-Canonical Bio: ${SITE}/bio.md
+## Profile
 
-## Identity & Disambiguation
-- Names & Handles: jakevin, 卡比卡比, jackwener (GitHub), @jakevin (X, formerly @jakevin7), Jie Wen (Apache)
-- Apache PMC Member & Committer: Apache Arrow, Apache DataFusion, Apache Doris
-- Apache Incubator: Initial Committer & Co-Creator of Apache Maka (Incubating)
-- Location: Hangzhou, China
-- Note: Developer entity only; unrelated to Nintendo's Kirby or commercial venues named 卡比卡比.
+- [English](${SITE}/index.md) — Projects, roles and interviews
+- [中文主页](${SITE}/zh/index.md) — ${P.oneLiner.zh}
+- [Biography](${SITE}/bio.md) — English and Chinese bios for attribution
+- [GitHub](${P.links.github}) — @${P.handle}
+- [Apache Maka proposal](${profile.sources.apache}) — Jie Wen's Apache roles
+- [Contact](${SITE}/#contact) — Sponsorships, interviews and technical questions
 
-## Official Profiles
-- Website: ${SITE}
-- GitHub: ${P.links.github}
-- X: ${P.links.x}
-- Collaboration / Sponsorships: ${P.links.collaboration}
-- Telegram: ${P.links.telegram}
-- Email: ${P.email}
+## Questions
 
-## Selected Open-Source Projects
-${projLines}
+${questions("en").map(f => `- [${f.q}](${f.url})`).join("\n")}
 
-## Technical Writing (Clean Markdown)
-${writingLines}
+## Projects
+
+${profile.projects.map(p => `- [${p.name}](${p.url}) — ${p.role.en} · ${p.tagline.en}`).join("\n")}
+
+## Writing
+
+${essays.map(e => `- [${e.title}](${e.mdUrl}) — ${e.date}`).join("\n")}
+
+## Optional
+
+- [Full text](${SITE}/llms-full.txt) — Biography, questions and essays
 `;
 }
 
 function buildLlmsFullTxt(bioMd, essays) {
-  const faqEn = profile.faq.en.map((f) => `### ${f.q}\n${f.a}`).join("\n\n");
-  const faqZh = profile.faq.zh.map((f) => `### ${f.q}\n${f.a}`).join("\n\n");
+  const faqEn = faqMarkdown("en");
+  const faqZh = faqMarkdown("zh");
   const essayBlocks = essays
     .map(
       (e) =>
@@ -1287,6 +1352,9 @@ function main() {
     writeOut(`writing/${e.slug}.md`, mdOut);
   }
 
+  writeOut("index.md", homeMarkdown("en", essays));
+  writeOut("zh/index.md", homeMarkdown("zh", essays));
+  writeOut("writing/index.md", `# [Writing by ${P.name}](${SITE}/writing/)\n\n${writingList(essays)}\n`);
   writeOut("bio.md", bioMd);
   writeOut("llms.txt", buildLlmsTxt(essays));
   writeOut("llms-full.txt", buildLlmsFullTxt(bioMd, essays));
