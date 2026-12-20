@@ -224,7 +224,10 @@ function questions(lang) {
     opencli: [["OpenCLI", opencli.url], ["GitHub", opencli.repo]],
     "apache-roles": [[zh ? "Apache Maka 孵化提案" : "Apache Maka proposal", profile.sources.apache]],
     "log-recovery": [[zh ? "阅读原文" : "Read the essay", `${SITE}/writing/log-first-agent-runtime/`]],
-    contact: [["Passionfroot", P.links.collaboration], [P.email, P.links.email]],
+    contact: [
+      ["Passionfroot", P.links.collaboration],
+      [zh ? "个人简介与邮箱" : "Public bio and email", `${SITE}/bio.md`],
+    ],
   };
   return profile.faq.map(({ id, q, a }) => ({
     id, q: q[lang], a: (a ?? P.oneLiner)[lang], url: `${home}#${id}`, links: sources[id],
