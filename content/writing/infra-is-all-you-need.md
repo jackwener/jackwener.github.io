@@ -27,7 +27,7 @@ To run AI agents reliably in production, five infrastructure capabilities become
 
 1. **Reproducibility (可复现系统)**: Given the same inputs, tool outputs, and execution trace, engineers must be able to replay an agent run deterministically to diagnose bugs.
 2. **Full-Chain Tracing (完整 Trace 系统)**: End-to-end observability across prompts, model calls, tool invocations, latencies, token costs, and state transitions.
-3. **Checkpoint & Rollback (可恢复状态)**: First-class snapshots and rollback boundaries so long-running agents can recover cleanly from crashes, rate limits, or bad turns without corrupting downstream state.
+3. **Checkpoint & Rollback (可恢复状态)**: First-class snapshots and rollback boundaries so long-running agents can [recover cleanly from crashes](/writing/log-first-agent-runtime/), rate limits, or bad turns without corrupting downstream state.
 4. **Load & Chaos Testing (压测与混沌测试环境)**: Stress-testing harnesses under concurrency spikes, 429 throttling, stream fragmentation, and partial failures (for example, Apache Maka's HarnessBench testing dozens of coding agent configurations under fault injection).
 5. **Runtime Isolation & Control (安全隔离与控制)**: Strict capability boundaries, budget enforcement, and permission gates so agents cannot silently escalate blast radius.
 
@@ -37,7 +37,7 @@ AI 生成代码的能力已经很强，但在真实生产环境里的可用性�
 
 - **可复现系统（Reproducibility）**：故障可回放、根因可定位；
 - **完整 Trace 系统**：全链路可观测，清楚每一步决策与工具副作用；
-- **Checkpoint / Rollback 机制**：长任务可中断、可回滚、可安全续跑；
+- **Checkpoint / Rollback 机制**：长任务可中断、可回滚、[可安全续跑](/writing/log-first-agent-runtime/)；
 - **压测与混沌测试环境**：在高并发、限流断流与故障注入下验证鲁棒性；
 - **运行时安全隔离与控制**：为自主行为划定硬边界与资源预算。
 

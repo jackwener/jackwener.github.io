@@ -39,7 +39,7 @@ The interesting engineering lessons live in the divergence, not the similarity:
 
 There are no silver bullets in systems engineering. The right question is never "which design looks cleaner in a diagram," but **whether the failure mode is acceptable for the workload you actually target**.
 
-Apache Maka is designed for long-running autonomous tasks that touch real external systems—git pushes, deployments, messages, and production APIs. In those environments, blindly re-executing a side-effecting tool based on a generic tool-level flag costs far more than taking an extra step to seal the previous attempt, prove safety, and mint a clean continuation.
+Apache Maka is designed for [long-running autonomous tasks](/writing/infra-is-all-you-need/) that touch real external systems—git pushes, deployments, messages, and production APIs. In those environments, blindly re-executing a side-effecting tool based on a generic tool-level flag costs far more than taking an extra step to seal the previous attempt, prove safety, and mint a clean continuation.
 
 ## 中文要点梳理
 

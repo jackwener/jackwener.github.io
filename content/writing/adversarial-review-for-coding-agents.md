@@ -27,7 +27,7 @@ Across hundreds of real-world PRs and multi-module refactors, three levels of re
 
 ## Two Operational Rules That Multiply Review Quality
 
-1. **Ground reviews in executable verification.** Pair adversarial code reading with behavioral tests, type-checkers, and real tool output. Traditional isolated unit tests lose signal when agents write tautological mocks; **behavioral and functional tests** catch real regressions.
+1. **Ground reviews in executable verification.** Pair adversarial code reading with behavioral tests, type-checkers, and real tool output. Traditional isolated unit tests lose signal when agents write tautological mocks; **[behavioral and functional tests](/writing/software-engineering-in-the-agent-era/)** catch real regressions.
 2. **Never batch-fix a large review inside the same polluted session.** Once a large review surfaces 8–15 issues, forcing the same context-heavy session to fix everything at once causes hallucinations and partial patches. Spawn focused subagents (or clean sessions) to fix issues one by one, then re-verify.
 
 ## 中文实操要点
@@ -37,6 +37,6 @@ Across hundreds of real-world PRs and multi-module refactors, three levels of re
   1. `Review 一下`（弱，容易走过场）；
   2. `进行对抗式审查`（注入方法论，强制从攻击者/挑刺者视角审视）；
   3. `重点检查 XX 易错面，进行对抗式审查`（方法论 + 额外领域信息，让 Agent 获得新的注意力方向与额外计算预算）。
-- **修复隔离原则**：大规模 Review 扫出一批问题后，不要在同一个冗长上下文里一次性批量修改，而应拆给干净的 Subagent 逐个击破并配合行为测试验收。
+- **修复隔离原则**：大规模 Review 扫出一批问题后，不要在同一个冗长上下文里一次性批量修改，而应拆给干净的 Subagent 逐个击破并配合[行为测试](/writing/software-engineering-in-the-agent-era/)验收。
 
 *Originally shared on X (2026-08-06): [x.com/jakevin/status/2085344404655460563](https://x.com/jakevin/status/2085344404655460563).*

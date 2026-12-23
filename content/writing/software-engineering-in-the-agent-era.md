@@ -32,7 +32,7 @@ Rather than writing exhaustive waterfall PRDs, modern agent-era engineering prio
 
 ## Three Foundations of an Agent-Ready Repository
 
-1. **Constrained Agent Workflows**: Define repeatable workflows (plan → implement → verify → adversarial review) so agents don't drift into ad-hoc patches.
+1. **Constrained Agent Workflows**: Define repeatable workflows (plan → implement → verify → [adversarial review](/writing/adversarial-review-for-coding-agents/)) so agents don't drift into ad-hoc patches.
 2. **Self-Driving Verification Systems**: Build test suites whose failure output gives agents direct, unambiguous signal to diagnose and self-repair—prioritizing behavioral and end-to-end correctness over brittle mocks.
 3. **Progressive-Disclosure Documentation Maps**: Treat repository documentation (`AGENTS.md`, module maps, architecture notes) as a structured knowledge index so any agent can locate the exact context it needs with minimal token overhead.
 
