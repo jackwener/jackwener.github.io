@@ -35,4 +35,4 @@ Headless automation breaks down the moment a workflow hits strict anti-bot check
 - **顺应模型先验**：写 BrowserMCP 时，即便不直接依赖 Playwright，也保持 Playwright-like 语义——大模型对这套范式的掌握远超任意自造 DSL。
 - **人机协同而非强行无头化**：真实业务离不开登录态、风控与关键节点人工拍板，Kaze 通过自编译 Chromium + 标签组隔离 + 一键接管，让 Agent 和人在同一个浏览器里自然协作。
 
-*Sources: [OpenCLI](https://opencli.info/) · [Kaze](https://kaze.build) · [BrowserMCP](https://github.com/jackwener/BrowserMCP) · X posts ([2026-11-14](https://x.com/jakevin/status/2121520350500716972), [2026-11-10](https://x.com/jakevin/status/2120089126141665704)).*
+*Sources: [OpenCLI](https://opencli.build/) · [Kaze](https://kaze.build) · [BrowserMCP](https://github.com/jackwener/BrowserMCP) · X posts ([2026-11-14](https://x.com/jakevin/status/2121520350500716972), [2026-11-10](https://x.com/jakevin/status/2120089126141665704)).*

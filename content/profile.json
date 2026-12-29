@@ -133,7 +133,7 @@
         "zh": "作者 & 主维护者"
       },
       "metrics": "CLI · Browser automation · Apache-2.0",
-      "url": "https://opencli.info/",
+      "url": "https://opencli.build/",
       "repo": "https://github.com/jackwener/OpenCLI",
       "highlights": {
         "en": "OpenCLI turns website actions into repeatable commands. Its browser extension connects to Chrome so agents can work in tabs where the user is already signed in.",
